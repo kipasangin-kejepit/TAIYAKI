@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 		day += 1
 		is_night = false
 		$Floor.color = Color(0.87, 0.75, 0.58)
-		print("day ", day)
+		$DayLabel.text = "Day: " + str(day)
 		time_left = day_length
 		$Grill.burnt_count = 0
 		

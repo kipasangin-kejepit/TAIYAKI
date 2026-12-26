@@ -18,6 +18,6 @@ func _physics_process(_delta: float) -> void:
 
 func hurt() -> void:
 	health -= 1
-	print(health)
+	$"../HealthLabel".text = "HP: " + str(health)
 	if health <= 0:
 		get_tree().reload_current_scene.call_deferred()

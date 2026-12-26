@@ -113,6 +113,20 @@ offset_right = 1095.0
 offset_bottom = 99.0
 text = "Time: 0"
 
+[node name="DayLabel" type="Label" parent="." unique_id=1604250568]
+offset_left = 82.0
+offset_top = 110.0
+offset_right = 130.0
+offset_bottom = 133.0
+text = "Day: 1"
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1863882144]
+offset_left = 84.0
+offset_top = 87.0
+offset_right = 124.0
+offset_bottom = 110.0
+text = "HP: 3"
+
 [node name="Player" parent="." unique_id=1464961626 instance=ExtResource("1")]
 position = Vector2(576, 360)
 
