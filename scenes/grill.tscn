@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://chc0i7fof7dnd"]
+
+[ext_resource type="Script" uid="uid://dhgr0kso1p367" path="res://scripts/grill.gd" id="1_b7lk3"]
+
+[sub_resource type="RectangleShape2D" id="solid"]
+size = Vector2(160, 80)
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(220, 160)
+
+[node name="Grill" type="StaticBody2D" unique_id=437084655]
+script = ExtResource("1_b7lk3")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=1860641248]
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+color = Color(0.2, 0.2, 0.22, 1)
+
+[node name="Taiyaki" type="ColorRect" parent="." unique_id=1722114369]
+offset_left = -30.0
+offset_top = -15.0
+offset_right = 30.0
+offset_bottom = 15.0
+color = Color(0.98, 0.92, 0.72, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=772732933]
+shape = SubResource("solid")
+
+[node name="ReachArea" type="Area2D" parent="." unique_id=1533303099]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReachArea" unique_id=1046044406]
+shape = SubResource("reach")

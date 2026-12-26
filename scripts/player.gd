@@ -1,0 +1,12 @@
+extends CharacterBody2D
+
+# Shows up in the Inspector, so you can change it without touching the code.
+@export var speed := 260.0
+
+
+# Godot calls this 60 times a second.
+func _physics_process(_delta: float) -> void:
+	# A direction from the keys, e.g. (1, 0) means right.
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity = direction * speed
+	move_and_slide()
