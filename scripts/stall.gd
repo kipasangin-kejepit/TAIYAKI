@@ -1,7 +1,9 @@
 extends Node2D
-var time_left = 25.0
+var day_length = 25.0
+var time_left = day_length
 var is_night = false
 var enemy_scene = preload("res://scenes/enemy.tscn")
+var day = 1
 
 func _process(delta: float) -> void:
 	if time_left > 0:
@@ -15,3 +17,11 @@ func _process(delta: float) -> void:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(60, randf_range(60, 580))
 			add_child(enemy)
+	elif get_tree().get_nodes_in_group("enemies").is_empty():
+		day += 1
+		is_night = false
+		$Floor.color = Color(0.87, 0.75, 0.58)
+		print("day ", day)
+		time_left = day_length
+		$Grill.burnt_count = 0
+		
