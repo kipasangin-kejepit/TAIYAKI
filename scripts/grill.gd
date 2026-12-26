@@ -9,7 +9,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player_close and Input.is_action_just_pressed("interact"):	
 		if cooking:
-			print("took it off!")
+			if cook_time >= 10:
+				print("burnt!")
+			elif cook_time >= 3:
+				print("perfect!")
+			else:
+				print("raw")
 			cooking = false
 		else:
 			print("cooking!")
