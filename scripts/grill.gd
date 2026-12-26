@@ -8,8 +8,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if player_close and Input.is_action_just_pressed("interact"):	
-		print("cooking!")
-		cooking = true
+		if cooking:
+			print("took it off!")
+			cooking = false
+		else:
+			print("cooking!")
+			cooking = true
+			cook_time = 0.0
+			$Taiyaki.color = Color.WHEAT
 	if cooking:
 		cook_time += delta
 		if cook_time > 3:
