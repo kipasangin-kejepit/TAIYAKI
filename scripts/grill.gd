@@ -12,7 +12,11 @@ func _process(delta: float) -> void:
 		cooking = true
 	if cooking:
 		cook_time += delta
-
+		if cook_time > 3:
+			$Taiyaki.color = Color.ORANGE
+		if cook_time > 10:
+			$Taiyaki.color = Color.BLACK
+			
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		print("player is here")
