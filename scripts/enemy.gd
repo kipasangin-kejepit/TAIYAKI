@@ -7,3 +7,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 	
+func _on_hit_area_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		body.hurt()
+		

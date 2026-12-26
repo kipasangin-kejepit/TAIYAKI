@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b7lk3"]
 size = Vector2(40, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
+size = Vector2(50, 50)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1388109043]
 script = ExtResource("1_7p1mj")
 
@@ -17,3 +20,10 @@ color = Color(0.90625, 0.22078487, 0.11223889, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245713713]
 shape = SubResource("RectangleShape2D_b7lk3")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=745903773]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=2008272273]
+shape = SubResource("RectangleShape2D_7p1mj")
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
