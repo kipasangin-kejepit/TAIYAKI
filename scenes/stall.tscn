@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://chc0i7fof7dnd" path="res://scenes/grill.tscn" id="2"]
+[ext_resource type="Script" uid="uid://c85t37ypjc4v3" path="res://scripts/stall.gd" id="3_3dq5b"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -19,6 +20,7 @@ size = Vector2(20, 648)
 size = Vector2(700, 60)
 
 [node name="Stall" type="Node2D" unique_id=1751002367]
+script = ExtResource("3_3dq5b")
 
 [node name="Floor" type="ColorRect" parent="." unique_id=1912432208]
 offset_right = 1152.0
@@ -100,6 +102,13 @@ offset_top = 65.0
 offset_right = 141.0
 offset_bottom = 88.0
 text = "Coins: 0"
+
+[node name="TimeLabel" type="Label" parent="." unique_id=300522091]
+offset_left = 1027.0
+offset_top = 68.0
+offset_right = 1095.0
+offset_bottom = 99.0
+text = "Time: 0"
 
 [node name="Player" parent="." unique_id=1464961626 instance=ExtResource("1")]
 position = Vector2(576, 360)
