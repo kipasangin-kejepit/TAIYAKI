@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://chc0i7fof7dnd" path="res://scenes/grill.tscn" id="2"]
 [ext_resource type="Script" uid="uid://c85t37ypjc4v3" path="res://scripts/stall.gd" id="3_3dq5b"]
-[ext_resource type="PackedScene" uid="uid://daq8lwndnmqkk" path="res://scenes/enemy.tscn" id="4_nay5t"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -113,6 +112,3 @@ text = "Time: 0"
 
 [node name="Player" parent="." unique_id=1464961626 instance=ExtResource("1")]
 position = Vector2(576, 360)
-
-[node name="Enemy" parent="." unique_id=1388109043 instance=ExtResource("4_nay5t")]
-position = Vector2(181, 387)

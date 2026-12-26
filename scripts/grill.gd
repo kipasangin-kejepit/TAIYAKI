@@ -3,6 +3,7 @@ var player_close = false
 var cooking = false
 var cook_time = 0.0
 var coins = 0
+var burnt_count = 0
 
 func _ready() -> void:
 	print("hello grill")
@@ -12,6 +13,7 @@ func _process(delta: float) -> void:
 		if cooking:
 			if cook_time >= 10:
 				print("burnt!")
+				burnt_count += 1
 			elif cook_time >= 3:
 				print("perfect!")
 				coins += 10
