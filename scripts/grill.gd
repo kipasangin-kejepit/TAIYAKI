@@ -1,15 +1,17 @@
 extends StaticBody2D
 var player_close = false
+var cooking = false
+var cook_time = 0.0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("hello grill")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if player_close and Input.is_action_just_pressed("interact"):	
 		print("cooking!")
+		cooking = true
+	if cooking:
+		cook_time += delta
 
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
