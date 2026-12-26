@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 			elif cook_time >= 3:
 				print("perfect!")
 				coins += 10
-				print(coins)
+				$"../CoinLabel".text = "Coins: " + str(coins)
 			else:
 				print("raw..")
 			cooking = false
