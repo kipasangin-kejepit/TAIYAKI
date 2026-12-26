@@ -34,3 +34,4 @@ shape = SubResource("solid")
 shape = SubResource("reach")
 
 [connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
+[connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]
