@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://8wiibsri0fo1"]
+
+[ext_resource type="Script" uid="uid://bv2chtvmownrg" path="res://scripts/customer.gd" id="1_ktfjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dq5b"]
+size = Vector2(120, 300)
+
+[node name="Customer" type="Node2D" unique_id=1037640317]
+script = ExtResource("1_ktfjk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2082128587]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="ReachArea" type="Area2D" parent="." unique_id=153083933]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReachArea" unique_id=1568122749]
+shape = SubResource("RectangleShape2D_3dq5b")
+
+[connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
+[connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]
