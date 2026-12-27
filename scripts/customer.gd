@@ -1,8 +1,18 @@
 extends Node2D
-
 var player_near = false
+var patience = 20.0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	patience -= delta
+	if patience < 5:
+		$ColorRect.color = Color.RED
+	if patience <= 0:
+		queue_free()
+	if player_near and Input.is_action_just_pressed("Interact"):
+		if $"../Player".holding:
+			$"../Player".holding = false
+			$"..".add_coins(10)
+			queue_free()
 	if player_near and Input.is_action_just_pressed("interact"):
 		if $"../Player".holding:
 			$"../Player".holding = false
