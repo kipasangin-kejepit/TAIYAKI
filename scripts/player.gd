@@ -4,7 +4,7 @@ var holding = false
 var filling = "red bean"
 # Shows up in the Inspector, so you can change it without touching the code.
 @export var speed := 260.0
-
+var held_filling = ""
 
 # Godot calls this 60 times a second.
 func _physics_process(_delta: float) -> void:

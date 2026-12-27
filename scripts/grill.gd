@@ -3,6 +3,7 @@ var player_close = false
 var cooking = false
 var cook_time = 0.0
 var burnt_count = 0
+var fish_filling = ""
 
 func _ready() -> void:
 	print("hello grill")
@@ -16,6 +17,7 @@ func _process(delta: float) -> void:
 			elif cook_time >= 3:
 				print("perfect!")
 				$"../Player".holding = true
+				$"../Player".held_filling = fish_filling
 			else:
 				print("raw..")
 			cooking = false
@@ -24,6 +26,7 @@ func _process(delta: float) -> void:
 			cooking = true
 			cook_time = 0.0
 			$Taiyaki.color = Color.WHEAT
+			fish_filling = $"../Player".filling
 	if cooking:
 		cook_time += delta
 		if cook_time > 3:

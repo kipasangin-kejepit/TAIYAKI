@@ -15,17 +15,11 @@ func _process(delta: float) -> void:
 	if patience <= 0:
 		$"../Grill".burnt_count += 1
 		queue_free()
-	if player_near and Input.is_action_just_pressed("Interact"):
-		if $"../Player".holding:
-			$"../Player".holding = false
-			$"..".add_coins(10)
-			queue_free()
 	if player_near and Input.is_action_just_pressed("interact"):
-		if $"../Player".holding:
+		if $"../Player".holding and $"../Player".held_filling == want:
 			$"../Player".holding = false
 			$"..".add_coins(10)
 			queue_free()
-
 
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
