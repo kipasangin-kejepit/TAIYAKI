@@ -1,7 +1,13 @@
 extends Node2D
 var player_near = false
 var patience = 20.0
+var fillings = ["red bean", "custard", "chocolate"]
+var want = ""
 
+func _ready() -> void:
+	want = fillings.pick_random()
+	$WantLabel.text = want
+	
 func _process(delta: float) -> void:
 	patience -= delta
 	if patience < 5:
