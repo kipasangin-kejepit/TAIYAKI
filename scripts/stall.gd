@@ -5,11 +5,19 @@ var is_night = false
 var enemy_scene = preload("res://scenes/enemy.tscn")
 var day = 1
 var coins = 0
+var customer_scene = preload("res://scenes/customer.tscn")
+var customer_timer = 2.0
 
 func _process(delta: float) -> void:
 	if time_left > 0:
 		time_left -= delta
 		$TimeLabel.text = "%d:%02d" % [int(time_left) / 60, int(time_left) % 60]
+		customer_timer -= delta
+		if customer_timer <= 0:
+			customer_timer = 8.0
+			var customer = customer_scene.instantiate()
+			customer.position = Vector2(randf_range(260,890), 590)
+			add_child(customer)
 	elif not is_night:
 		is_night = true
 		print("night time!")
