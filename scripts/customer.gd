@@ -7,6 +7,7 @@ func _process(delta: float) -> void:
 	if patience < 5:
 		$ColorRect.color = Color.RED
 	if patience <= 0:
+		$"../Grill".burnt_count += 1
 		queue_free()
 	if player_near and Input.is_action_just_pressed("Interact"):
 		if $"../Player".holding:

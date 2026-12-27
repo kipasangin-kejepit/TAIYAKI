@@ -1,5 +1,5 @@
 extends Node2D
-var day_length = 25.0
+var day_length = 60.0
 var time_left = day_length
 var is_night = false
 var enemy_scene = preload("res://scenes/enemy.tscn")
