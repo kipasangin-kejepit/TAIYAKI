@@ -127,6 +127,13 @@ offset_right = 124.0
 offset_bottom = 110.0
 text = "HP: 3"
 
+[node name="FillingLabel" type="Label" parent="." unique_id=11389433]
+offset_left = 116.0
+offset_top = 322.0
+offset_right = 239.0
+offset_bottom = 345.0
+text = "Filling: red bean"
+
 [node name="Player" parent="." unique_id=1464961626 instance=ExtResource("1")]
 position = Vector2(576, 360)
 
