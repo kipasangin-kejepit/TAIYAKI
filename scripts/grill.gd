@@ -2,7 +2,6 @@ extends StaticBody2D
 var player_close = false
 var cooking = false
 var cook_time = 0.0
-var coins = 0
 var burnt_count = 0
 
 func _ready() -> void:
@@ -16,8 +15,7 @@ func _process(delta: float) -> void:
 				burnt_count += 1
 			elif cook_time >= 3:
 				print("perfect!")
-				coins += 10
-				$"../CoinLabel".text = "Coins: " + str(coins)
+				$"../Player".holding = true
 			else:
 				print("raw..")
 			cooking = false

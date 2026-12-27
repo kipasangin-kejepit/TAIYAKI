@@ -4,6 +4,7 @@ var time_left = day_length
 var is_night = false
 var enemy_scene = preload("res://scenes/enemy.tscn")
 var day = 1
+var coins = 0
 
 func _process(delta: float) -> void:
 	if time_left > 0:
@@ -25,3 +26,6 @@ func _process(delta: float) -> void:
 		time_left = day_length
 		$Grill.burnt_count = 0
 		
+func add_coins(amount: int) -> void:
+	coins += amount
+	$CoinLabel.text = "Coins: " + str(coins)

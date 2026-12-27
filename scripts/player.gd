@@ -1,5 +1,6 @@
 extends CharacterBody2D
 var health = 3
+var holding = false
 
 # Shows up in the Inspector, so you can change it without touching the code.
 @export var speed := 260.0
