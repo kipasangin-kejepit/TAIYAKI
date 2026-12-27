@@ -20,6 +20,7 @@ func _process(delta: float) -> void:
 			add_child(customer)
 	elif not is_night:
 		is_night = true
+		get_tree().call_group("customers", "queue_free")
 		print("night time!")
 		$Floor.color = Color.MIDNIGHT_BLUE
 		for i in $Grill.burnt_count:
