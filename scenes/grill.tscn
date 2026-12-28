@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://chc0i7fof7dnd"]
 
 [ext_resource type="Script" uid="uid://dhgr0kso1p367" path="res://scripts/grill.gd" id="1_b7lk3"]
+[ext_resource type="Texture2D" uid="uid://ht8dbyomdld5" path="res://art/taiyaki_raw.png" id="2_70781"]
 
 [sub_resource type="RectangleShape2D" id="solid"]
 size = Vector2(160, 80)
@@ -32,6 +33,10 @@ shape = SubResource("solid")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ReachArea" unique_id=1046044406]
 shape = SubResource("reach")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1289587408]
+scale = Vector2(3, 3)
+texture = ExtResource("2_70781")
 
 [connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
 [connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]
