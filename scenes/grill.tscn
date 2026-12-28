@@ -19,13 +19,6 @@ offset_right = 80.0
 offset_bottom = 40.0
 color = Color(0.2, 0.2, 0.22, 1)
 
-[node name="Taiyaki" type="ColorRect" parent="." unique_id=1722114369]
-offset_left = -30.0
-offset_top = -15.0
-offset_right = 30.0
-offset_bottom = 15.0
-color = Color(0.98, 0.92, 0.72, 1)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=772732933]
 shape = SubResource("solid")
 

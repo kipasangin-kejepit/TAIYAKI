@@ -4,6 +4,9 @@ var cooking = false
 var cook_time = 0.0
 var burnt_count = 0
 var fish_filling = ""
+var raw_pic = preload("res://art/taiyaki_raw.png")
+var cooked_pic = preload("res://art/taiyaki_cooked.png")
+var burnt_pic = preload("res://art/taiyaki_burnt.png")
 
 func _ready() -> void:
 	print("hello grill")
@@ -25,15 +28,16 @@ func _process(delta: float) -> void:
 			print("cooking!")
 			cooking = true
 			cook_time = 0.0
-			$Taiyaki.color = Color.WHEAT
+			$Body.texture = raw_pic
 			fish_filling = $"../Player".filling
 	if cooking:
 		cook_time += delta
 		if cook_time > 3:
-			$Taiyaki.color = Color.ORANGE
+			$Body.texture = cooked_pic
 		if cook_time > 10:
-			$Taiyaki.color = Color.BLACK
-			
+			$Body.texture = burnt_pic
+	$Body.visible = cooking
+
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		print("player is here")
