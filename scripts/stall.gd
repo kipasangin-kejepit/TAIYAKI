@@ -23,6 +23,17 @@ func _process(delta: float) -> void:
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
 		$Floor.color = Color.MIDNIGHT_BLUE
+		$Oyasumi.offset.y = -648
+		$Oyasumi.visible = true
+		get_tree().paused = true
+		var drop = $Oyasumi.create_tween()
+		drop.tween_property($Oyasumi, "offset:y", 0.0, 0.8).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		await get_tree().create_timer(4.0).timeout
+		var lift = $Oyasumi.create_tween()
+		lift.tween_property($Oyasumi, "offset:y", -648, 0.3)
+		await lift.finished
+		get_tree().paused = false
+		$Oyasumi.visible = false
 		for i in $Grill.burnt_count + day:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(60, randf_range(60, 580))

@@ -134,6 +134,18 @@ offset_right = 239.0
 offset_bottom = 345.0
 text = "Filling: red bean"
 
+[node name="Oyasumi" type="CanvasLayer" parent="." unique_id=842021550]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Oyasumi" unique_id=398328915]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10521287, 0.2313473, 0.53125, 1)
+
 [node name="Player" parent="." unique_id=1464961626 instance=ExtResource("1")]
 position = Vector2(576, 360)
 
