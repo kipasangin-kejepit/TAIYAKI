@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://chc0i7fof7dnd" path="res://scenes/grill.tscn" id="2"]
 [ext_resource type="Script" uid="uid://c85t37ypjc4v3" path="res://scripts/stall.gd" id="3_3dq5b"]
+[ext_resource type="PackedScene" uid="uid://blu4qdg5tppb0" path="res://scenes/ingredient.tscn" id="4_nay5t"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -153,3 +154,18 @@ position = Vector2(576, 360)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackArea" unique_id=1464492134]
 shape = SubResource("CircleShape2D_7p1mj")
+
+[node name="Ingredient" parent="." unique_id=226157315 instance=ExtResource("4_nay5t")]
+position = Vector2(391, 143)
+filling_name = "red bean"
+bowl_color = Color(0.5859375, 0, 0, 1)
+
+[node name="Ingredient2" parent="." unique_id=2018804521 instance=ExtResource("4_nay5t")]
+position = Vector2(297, 145)
+filling_name = "custard"
+bowl_color = Color(0.9140625, 0.90603644, 0.41438866, 1)
+
+[node name="Ingredient3" parent="." unique_id=1077713900 instance=ExtResource("4_nay5t")]
+position = Vector2(197, 146)
+filling_name = "chocolate"
+bowl_color = Color(0.37109375, 0.20677094, 0.08065537, 1)

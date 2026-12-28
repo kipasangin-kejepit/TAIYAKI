@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://blu4qdg5tppb0"]
+
+[ext_resource type="Script" uid="uid://baxpt76w5fesv" path="res://scripts/ingredient.gd" id="1_rcex7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r13s"]
+
+[node name="Ingredient" type="Area2D" unique_id=226157315]
+script = ExtResource("1_rcex7")
+filling_name = null
+bowl_color = null
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=194284905]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=910699323]
+shape = SubResource("RectangleShape2D_3r13s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
