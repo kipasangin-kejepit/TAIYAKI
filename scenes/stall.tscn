@@ -137,6 +137,7 @@ text = "Filling: red bean"
 
 [node name="Oyasumi" type="CanvasLayer" parent="." unique_id=842021550]
 process_mode = 3
+layer = 10
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Oyasumi" unique_id=398328915]

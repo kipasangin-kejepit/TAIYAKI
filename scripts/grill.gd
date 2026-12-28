@@ -12,6 +12,7 @@ var filling_pics = {
 	"custard": preload("res://art/filling_custard.png"), 
 	"chocolate": preload("res://art/filling_chocolate.png"),
 }
+var closeup_open = false
 
 func _ready() -> void:
 	print("hello grill")
@@ -43,6 +44,13 @@ func _process(delta: float) -> void:
 		if cook_time > 10:
 			$Body.texture = burnt_pic
 	$Body.visible = cooking
+	if player_close and Input.is_action_just_pressed("closeup"):
+		closeup_open = not closeup_open
+	if not player_close: closeup_open = false
+	$CloseUp.visible = closeup_open
+	$CloseUp/BigBody.visible = cooking
+	$CloseUp/BigBody.texture = $Body.texture
+	$CloseUp/BigBody/BigFilling.texture = $Body/Filling.texture
 
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

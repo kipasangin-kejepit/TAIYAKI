@@ -7,12 +7,6 @@ var held_filling = ""
 
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_key_pressed(KEY_1):
-		filling = "red bean"
-	if Input.is_key_pressed(KEY_2):
-		filling = "custard"
-	if Input.is_key_pressed(KEY_3):
-		filling = "chocolate"
 	$"../FillingLabel".text = "Filling: " + filling
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
