@@ -7,6 +7,11 @@ var fish_filling = ""
 var raw_pic = preload("res://art/taiyaki_raw.png")
 var cooked_pic = preload("res://art/taiyaki_cooked.png")
 var burnt_pic = preload("res://art/taiyaki_burnt.png")
+var filling_pics = {
+	"red bean": preload("res://art/filling_redbean.png"), 
+	"custard": preload("res://art/filling_custard.png"), 
+	"chocolate": preload("res://art/filling_chocolate.png"),
+}
 
 func _ready() -> void:
 	print("hello grill")
@@ -30,6 +35,7 @@ func _process(delta: float) -> void:
 			cook_time = 0.0
 			$Body.texture = raw_pic
 			fish_filling = $"../Player".filling
+			$Body/Filling.texture = filling_pics[fish_filling]
 	if cooking:
 		cook_time += delta
 		if cook_time > 3:

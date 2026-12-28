@@ -31,5 +31,7 @@ shape = SubResource("reach")
 scale = Vector2(3, 3)
 texture = ExtResource("2_70781")
 
+[node name="Filling" type="Sprite2D" parent="Body" unique_id=420568609]
+
 [connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
 [connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]
