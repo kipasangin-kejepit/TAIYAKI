@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
 		$Floor.color = Color.MIDNIGHT_BLUE
-		for i in $Grill.burnt_count:
+		for i in $Grill.burnt_count + day:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(60, randf_range(60, 580))
 			add_child(enemy)
