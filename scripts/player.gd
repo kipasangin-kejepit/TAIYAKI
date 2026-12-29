@@ -15,6 +15,13 @@ func _physics_process(_delta: float) -> void:
 		for body in $AttackArea.get_overlapping_bodies():
 			if body.is_in_group("enemies"):
 				body.queue_free()			
+	if direction.x != 0:
+		$Chef.play("side")
+		$Chef.flip_h = direction.x < 0
+	elif direction.y < 0:
+		$Chef.play("back")
+	elif direction.y > 0:
+		$Chef.play("front")
 
 func hurt() -> void:
 	health -= 1
