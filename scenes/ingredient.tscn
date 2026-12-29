@@ -3,14 +3,33 @@
 [ext_resource type="Script" uid="uid://baxpt76w5fesv" path="res://scripts/ingredient.gd" id="1_rcex7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3r13s"]
+size = Vector2(50, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcex7"]
+size = Vector2(100, 150)
 
 [node name="Ingredient" type="Area2D" unique_id=226157315]
 script = ExtResource("1_rcex7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=910699323]
-shape = SubResource("RectangleShape2D_3r13s")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1168915338]
 scale = Vector2(3, 3)
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=910699323]
+shape = SubResource("RectangleShape2D_3r13s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=199436958]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1764545599]
+position = Vector2(0, -54)
+shape = SubResource("RectangleShape2D_rcex7")
+
+[node name="Label" type="Label" parent="." unique_id=1891144272]
+offset_left = -90.0
+offset_top = 68.0
+offset_right = 92.0
+offset_bottom = 92.0
+text = "press E to change filling"
+horizontal_alignment = 2
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
