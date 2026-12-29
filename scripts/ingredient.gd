@@ -1,9 +1,9 @@
 extends Area2D
 @export var filling_name = "red bean"
-@export var bowl_color = Color.DARK_RED
+@export var bowl_pic: Texture2D
 
 func _ready() -> void:
-	$ColorRect.color = bowl_color
+	$Sprite2D.texture = bowl_pic
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

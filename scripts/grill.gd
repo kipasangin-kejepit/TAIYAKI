@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	if player_close and Input.is_action_just_pressed("interact"):	
 		if cooking:
 			if cook_time >= 10:
-				print("burnt!")
+				print("burnt..")
 				burnt_count += 1
 			elif cook_time >= 3:
 				print("perfect!")
