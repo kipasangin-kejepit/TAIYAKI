@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://1hewigkmn8a7" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://chc0i7fof7dnd" path="res://scenes/grill.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://xwgvn4mfg37h" path="res://art/floor.png" id="2_pa1ge"]
 [ext_resource type="Script" uid="uid://c85t37ypjc4v3" path="res://scripts/stall.gd" id="3_3dq5b"]
 [ext_resource type="PackedScene" uid="uid://blu4qdg5tppb0" path="res://scenes/ingredient.tscn" id="4_nay5t"]
 [ext_resource type="Texture2D" uid="uid://ba2d2b6bpnneo" path="res://art/bowl_redbean.png" id="5_5tq87"]
@@ -30,11 +31,16 @@ radius = 70.0
 y_sort_enabled = true
 script = ExtResource("3_3dq5b")
 
-[node name="Floor" type="ColorRect" parent="." unique_id=1912432208]
-offset_right = 1152.0
-offset_bottom = 648.0
+[node name="Floor" type="TextureRect" parent="." unique_id=285803063]
+z_index = -1
+offset_left = 24.0
+offset_top = 120.0
+offset_right = 392.0
+offset_bottom = 248.0
+scale = Vector2(3, 3)
 mouse_filter = 2
-color = Color(0.87, 0.75, 0.58, 1)
+texture = ExtResource("2_pa1ge")
+stretch_mode = 1
 
 [node name="WallTop" type="StaticBody2D" parent="." unique_id=1958313395]
 position = Vector2(576, 10)

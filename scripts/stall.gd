@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 		is_night = true
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
-		$Floor.color = Color.MIDNIGHT_BLUE
+		$Floor.modulate = Color(0.45, 0.45, 0.8)
 		$Oyasumi.offset.y = -648
 		$Oyasumi.visible = true
 		get_tree().paused = true
@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 	elif get_tree().get_nodes_in_group("enemies").is_empty():
 		day += 1
 		is_night = false
-		$Floor.color = Color(0.87, 0.75, 0.58)
+		$Floor.modulate = Color.WHITE
 		$DayLabel.text = "Day: " + str(day)
 		time_left = day_length
 		$Grill.burnt_count = 0
