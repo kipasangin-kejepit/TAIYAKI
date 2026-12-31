@@ -9,6 +9,7 @@ Space: swing your spatula
 Serve customers the filling they want before they get angry. Burnt fish and angry customers come back as monsters at night!
 
 Why i made this
+i wanna fly to japan and do awesome stuff with hackclub (first timer)
 
 Made with
 Godot 4.8 and Piskel. All art strictly drawn by me. Character style inspired by Stardew Valley
