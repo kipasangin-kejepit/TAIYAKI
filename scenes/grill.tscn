@@ -13,6 +13,7 @@ size = Vector2(220, 160)
 script = ExtResource("1_b7lk3")
 
 [node name="CloseUp" type="CanvasLayer" parent="." unique_id=1167712584]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CloseUp" unique_id=1193608727]
 custom_minimum_size = Vector2(240, 200)
