@@ -13,10 +13,13 @@ func _ready() -> void:
 	$Look.texture = looks.pick_random()
 	var spot = $Look.position
 	$Look.position.y += 150
-	$Bubble.hide()
+	var top = $Bubble.position
+	$Bubble.position.y += 12
+	$Bubble.modulate.a = 0.0
 	var walk = create_tween()
 	walk.tween_property($Look, "position", spot, 0.8)
-	walk.tween_callback($Bubble.show)
+	walk.tween_property($Bubble, "modulate:a", 1.0, 0.3)
+	walk.parallel().tween_property($Bubble, "position", top, 0.3)
 	var hop = create_tween().set_loops(4)
 	hop.tween_property($Look, "offset:y", -3.0, 0.1)
 	hop.tween_property($Look, "offset:y", 0.0, 0.1)
