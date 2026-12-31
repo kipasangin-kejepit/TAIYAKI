@@ -4,17 +4,18 @@ var patience = 20.0
 var fillings = ["red bean", "custard", "chocolate"]
 var want = ""
 @export var looks: Array[Texture2D]
+@export var bowl_pics: Array[Texture2D]
 
 func _ready() -> void:
 	want = fillings.pick_random()
-	$WantLabel.text = want
+	$Bubble/Bowl.texture = bowl_pics[fillings.find(want)]
 	$Look.texture = looks.pick_random()
 	var spot = $Look.position
 	$Look.position.y += 150
-	$WantLabel.hide()
+	$Bubble.hide()
 	var walk = create_tween()
 	walk.tween_property($Look, "position", spot, 0.8)
-	walk.tween_callback($WantLabel.show)
+	walk.tween_callback($Bubble.show)
 	var hop = create_tween().set_loops(4)
 	hop.tween_property($Look, "offset:y", -3.0, 0.1)
 	hop.tween_property($Look, "offset:y", 0.0, 0.1)

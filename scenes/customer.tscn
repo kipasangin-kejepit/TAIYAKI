@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://c8534kujoyqhk" path="res://art/customer_2.png" id="2_rjbu2"]
 [ext_resource type="Texture2D" uid="uid://dlokqonoi5hw0" path="res://art/customer_1.png" id="3_qqxhk"]
 [ext_resource type="Texture2D" uid="uid://dslkt7xp37sf0" path="res://art/customer_3.png" id="4_846g6"]
+[ext_resource type="Texture2D" uid="uid://dkn6xgfah6irg" path="res://art/bubble.png" id="5_qqxhk"]
+[ext_resource type="Texture2D" uid="uid://ba2d2b6bpnneo" path="res://art/bowl_redbean.png" id="5_w2wat"]
+[ext_resource type="Texture2D" uid="uid://u4ic0o4ldu1v" path="res://art/bowl_custard.png" id="6_pk6lr"]
+[ext_resource type="Texture2D" uid="uid://1ye0fhn6mvtr" path="res://art/bowl_chocolate.png" id="7_pm32s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dq5b"]
 size = Vector2(120, 300)
@@ -11,6 +15,7 @@ size = Vector2(120, 300)
 [node name="Customer" type="Node2D" unique_id=1037640317 groups=["customers"]]
 script = ExtResource("1_ktfjk")
 looks = Array[Texture2D]([ExtResource("2_rjbu2"), ExtResource("3_qqxhk"), ExtResource("4_846g6")])
+bowl_pics = Array[Texture2D]([ExtResource("5_w2wat"), ExtResource("6_pk6lr"), ExtResource("7_pm32s")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2082128587]
 visible = false
@@ -25,6 +30,7 @@ offset_bottom = 20.0
 shape = SubResource("RectangleShape2D_3dq5b")
 
 [node name="WantLabel" type="Label" parent="." unique_id=150163770]
+visible = false
 offset_left = -36.0
 offset_top = -80.0
 offset_right = 4.0
@@ -32,6 +38,14 @@ offset_bottom = -57.0
 
 [node name="Look" type="Sprite2D" parent="." unique_id=63180818]
 scale = Vector2(4, 4)
+
+[node name="Bubble" type="Sprite2D" parent="." unique_id=1328871571]
+position = Vector2(4, -96)
+scale = Vector2(2, 2)
+texture = ExtResource("5_qqxhk")
+
+[node name="Bowl" type="Sprite2D" parent="Bubble" unique_id=1538156831]
+scale = Vector2(0.75, 0.75)
 
 [connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
 [connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]
