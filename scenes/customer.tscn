@@ -45,7 +45,16 @@ scale = Vector2(2, 2)
 texture = ExtResource("5_qqxhk")
 
 [node name="Bowl" type="Sprite2D" parent="Bubble" unique_id=1538156831]
+visible = false
 scale = Vector2(0.75, 0.75)
+
+[node name="Mark" type="Label" parent="Bubble" unique_id=535688511]
+offset_left = -4.5
+offset_top = -14.5
+offset_right = 35.5
+offset_bottom = 8.5
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "!"
 
 [connection signal="body_entered" from="ReachArea" to="." method="_on_reach_area_body_entered"]
 [connection signal="body_exited" from="ReachArea" to="." method="_on_reach_area_body_exited"]

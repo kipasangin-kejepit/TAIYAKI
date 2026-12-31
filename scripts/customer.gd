@@ -3,6 +3,7 @@ var player_near = false
 var patience = 20.0
 var fillings = ["red bean", "custard", "chocolate"]
 var want = ""
+var ordered = false
 @export var looks: Array[Texture2D]
 @export var bowl_pics: Array[Texture2D]
 
@@ -28,7 +29,11 @@ func _process(delta: float) -> void:
 		$"../Grill".burnt_count += 1
 		queue_free()
 	if player_near and Input.is_action_just_pressed("interact"):
-		if $"../Player".holding and $"../Player".held_filling == want:
+		if not ordered:
+			ordered = true
+			$Bubble/Mark.hide()
+			$Bubble/Bowl.show()
+		elif $"../Player".holding and $"../Player".held_filling == want:
 			$"../Player".holding = false
 			$"..".add_coins(10)
 			queue_free()
