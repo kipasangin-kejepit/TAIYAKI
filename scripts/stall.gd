@@ -48,6 +48,9 @@ func _process(delta: float) -> void:
 		$DayLabel.text = "Day: " + str(day)
 		time_left = day_length
 		$Grill.burnt_count = 0
+		time_left = day_length
+		$Grill.burnt_count = 0
+		$News.show_news(day)
 		
 func add_coins(amount: int) -> void:
 	coins += amount

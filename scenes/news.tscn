@@ -7,7 +7,8 @@ process_mode = 3
 script = ExtResource("1_5cywg")
 
 [node name="Paper" type="ColorRect" parent="." unique_id=1458689542]
-offset_right = 600.0
+offset_left = 276.0
+offset_right = 876.0
 offset_bottom = 400.0
 
 [node name="Headline" type="Label" parent="Paper" unique_id=610774117]
