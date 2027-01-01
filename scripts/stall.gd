@@ -56,8 +56,10 @@ func _process(delta: float) -> void:
 		$Grill.burnt_count = 0
 		await get_tree().create_timer(0.5).timeout
 		$Oyasumi/ColorRect/DayText.show()
+		$Oyasumi/DaySfx.play()
 		await get_tree().create_timer(0.8).timeout
 		$Oyasumi/ColorRect/CoinText.show()
+		$Oyasumi/CoinSfx.play()
 		await get_tree().create_timer(1.5).timeout
 		$Oyasumi/ColorRect/DayText.show()
 		$Oyasumi/ColorRect/CoinText.hide()
