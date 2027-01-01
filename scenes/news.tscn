@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c0y5gojllevex"]
+
+[ext_resource type="Script" uid="uid://cmh6bvavllnbu" path="res://scripts/news.gd" id="1_5cywg"]
+
+[node name="News" type="CanvasLayer" unique_id=575970739]
+process_mode = 3
+script = ExtResource("1_5cywg")
+
+[node name="Paper" type="ColorRect" parent="." unique_id=1458689542]
+offset_right = 600.0
+offset_bottom = 400.0
+
+[node name="Headline" type="Label" parent="Paper" unique_id=610774117]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 60.0
+offset_right = 560.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "New taiyaki stall opens!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Rule" type="Label" parent="Paper" unique_id=975620526]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 220.0
+offset_right = 560.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Just a normal day."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Paper" unique_id=1254511199]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 340.0
+offset_right = 560.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "press E to continue"
+horizontal_alignment = 1
+autowrap_mode = 2

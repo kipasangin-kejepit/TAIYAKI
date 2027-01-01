@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhgr0kso1p367" path="res://scripts/grill.gd" id="1_b7lk3"]
 [ext_resource type="Texture2D" uid="uid://ht8dbyomdld5" path="res://art/taiyaki_raw.png" id="2_70781"]
+[ext_resource type="Texture2D" uid="uid://bqeqw3ygvq3g2" path="res://art/grill.png" id="2_fdqnf"]
 
 [sub_resource type="RectangleShape2D" id="solid"]
 size = Vector2(160, 80)
@@ -11,6 +12,11 @@ size = Vector2(220, 160)
 
 [node name="Grill" type="StaticBody2D" unique_id=437084655]
 script = ExtResource("1_b7lk3")
+
+[node name="Look" type="Sprite2D" parent="." unique_id=78699504]
+position = Vector2(0, -16)
+scale = Vector2(3, 3)
+texture = ExtResource("2_fdqnf")
 
 [node name="CloseUp" type="CanvasLayer" parent="." unique_id=1167712584]
 visible = false
@@ -30,6 +36,7 @@ scale = Vector2(16, 16)
 [node name="BigFilling" type="Sprite2D" parent="CloseUp/BigBody" unique_id=300351472]
 
 [node name="Placeholder" type="ColorRect" parent="." unique_id=1860641248]
+visible = false
 offset_left = -80.0
 offset_top = -40.0
 offset_right = 80.0
@@ -45,6 +52,7 @@ shape = SubResource("solid")
 shape = SubResource("reach")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1289587408]
+position = Vector2(0, -33)
 scale = Vector2(3, 3)
 texture = ExtResource("2_70781")
 

@@ -8,6 +8,9 @@ var coins = 0
 var customer_scene = preload("res://scenes/customer.tscn")
 var customer_timer = 2.0
 
+func _ready() -> void:
+	$News.show_news(day)
+	
 func _process(delta: float) -> void:
 	if time_left > 0:
 		time_left -= delta
@@ -36,7 +39,7 @@ func _process(delta: float) -> void:
 		$Oyasumi.visible = false
 		for i in $Grill.burnt_count + day:
 			var enemy = enemy_scene.instantiate()
-			enemy.position = Vector2(60, randf_range(60, 580))
+			enemy.position = Vector2(randf_range(200, 950), randf_range(240,440))
 			add_child(enemy)
 	elif get_tree().get_nodes_in_group("enemies").is_empty():
 		day += 1

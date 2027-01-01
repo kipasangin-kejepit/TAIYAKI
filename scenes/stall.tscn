@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://u4ic0o4ldu1v" path="res://art/bowl_custard.png" id="6_pa1ge"]
 [ext_resource type="Texture2D" uid="uid://1ye0fhn6mvtr" path="res://art/bowl_chocolate.png" id="7_pbc3o"]
 [ext_resource type="Texture2D" uid="uid://cd1lvjlpyipa5" path="res://art/counter_side.png" id="10_v8io4"]
+[ext_resource type="PackedScene" uid="uid://c0y5gojllevex" path="res://scenes/news.tscn" id="11_tghrx"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -30,7 +31,7 @@ size = Vector2(1104, 60)
 radius = 70.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8io4"]
-size = Vector2(50, 195)
+size = Vector2(96, 195)
 
 [node name="Stall" type="Node2D" unique_id=1751002367]
 y_sort_enabled = true
@@ -220,22 +221,21 @@ position = Vector2(576, 360)
 shape = SubResource("CircleShape2D_7p1mj")
 
 [node name="Ingredient" parent="." unique_id=226157315 instance=ExtResource("4_nay5t")]
-position = Vector2(391, 143)
+position = Vector2(391, 134)
 bowl_pic = ExtResource("5_5tq87")
 
 [node name="Ingredient2" parent="." unique_id=2018804521 instance=ExtResource("4_nay5t")]
-position = Vector2(297, 145)
+position = Vector2(297, 136)
 filling_name = "custard"
 bowl_pic = ExtResource("6_pa1ge")
 
 [node name="Ingredient3" parent="." unique_id=1077713900 instance=ExtResource("4_nay5t")]
 y_sort_enabled = true
-position = Vector2(197, 146)
+position = Vector2(197, 137)
 filling_name = "chocolate"
 bowl_pic = ExtResource("7_pbc3o")
 
 [node name="CounterLeft" type="TextureRect" parent="." unique_id=412679323]
-z_index = 1
 offset_left = 20.0
 offset_top = 165.0
 offset_right = 52.0
@@ -245,7 +245,6 @@ texture = ExtResource("10_v8io4")
 stretch_mode = 2
 
 [node name="CounterRight" type="TextureRect" parent="." unique_id=1367896360]
-z_index = 1
 offset_left = 1036.0
 offset_top = 165.0
 offset_right = 1068.0
@@ -258,9 +257,12 @@ flip_h = true
 [node name="Counters" type="StaticBody2D" parent="." unique_id=1765562691]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Counters" unique_id=1775400818]
-position = Vector2(45, 263)
+position = Vector2(68, 263)
 shape = SubResource("RectangleShape2D_v8io4")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Counters" unique_id=1648522495]
 position = Vector2(1084, 263)
 shape = SubResource("RectangleShape2D_v8io4")
+
+[node name="News" parent="." unique_id=575970739 instance=ExtResource("11_tghrx")]
+visible = false
