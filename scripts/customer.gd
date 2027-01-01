@@ -23,6 +23,8 @@ func _ready() -> void:
 	var hop = create_tween().set_loops(4)
 	hop.tween_property($Look, "offset:y", -3.0, 0.1)
 	hop.tween_property($Look, "offset:y", 0.0, 0.1)
+	if $"..".day == 5:
+		patience = 12.0
 	
 func _process(delta: float) -> void:
 	patience -= delta
@@ -38,7 +40,10 @@ func _process(delta: float) -> void:
 			$Bubble/Bowl.show()
 		elif $"../Player".holding and $"../Player".held_filling == want:
 			$"../Player".holding = false
-			$"..".add_coins(10)
+			if $"..".day == 2 and want == "custard":
+				$"..".add_coins(20)
+			else:
+				$"..".add_coins(10)
 			queue_free()
 
 func _on_reach_area_body_entered(body: Node2D) -> void:

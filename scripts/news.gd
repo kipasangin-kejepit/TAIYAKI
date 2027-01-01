@@ -1,10 +1,28 @@
 extends CanvasLayer
 
-var headlines = ["New taiyaki stall opens!", "Custard craze hits town!", "Power cut at 8 tonight, mayor sorry", "Residents hear flopping at night", "Heat wave! Tempers rising", "FESTIVAL DAY"]
+var headlines = [
+	"New taiyaki stall opens!", 
+	"Custard craze hits town!", 
+	"Power cut at 8 tonight, mayor sorry", 
+	"Residents hear flopping at night", 
+	"Heat wave! Tempers rising", 
+	"Festival tomorrow!", 
+	"FESTIVAL DAY"
+	]
 var waiting = false
+var rules = [
+	"Just a normal day.", 
+	"Custard pays double!", 
+	"No lights, so we close early.", 
+	"Lock your doors. More monsters tonight.", 
+	"Nobody likes waiting in this heat.", 
+	"The whole town is hungry", 
+	"Good luck, chef!"
+	]
 
 func show_news(day):
 	$Paper/Headline.text = headlines[(day - 1) % headlines.size()]
+	$Paper/Rule.text = rules[(day - 1) % rules.size()]
 	$Paper.position.y = 700
 	show()
 	get_tree().paused = true

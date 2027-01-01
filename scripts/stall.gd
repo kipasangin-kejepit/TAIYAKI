@@ -9,6 +9,7 @@ var customer_scene = preload("res://scenes/customer.tscn")
 var customer_timer = 2.0
 var coins_today = 0
 
+
 func _ready() -> void:
 	$News.show_news(day)
 	
@@ -19,6 +20,8 @@ func _process(delta: float) -> void:
 		customer_timer -= delta
 		if customer_timer <= 0:
 			customer_timer = 8.0
+			if day >= 6:
+				customer_timer = 5.0
 			var customer = customer_scene.instantiate()
 			customer.position = Vector2(randf_range(260,890), 590)
 			add_child(customer)
@@ -31,7 +34,10 @@ func _process(delta: float) -> void:
 		dark.tween_property($Floor, "modulate", Color(0.45, 0.45, 0.8), 2.0)
 		await dark.finished
 		get_tree().paused = false
-		for i in $Grill.burnt_count + day:
+		var extra = 0
+		if day == 4:
+			extra = 2
+		for i in $Grill.burnt_count + day + extra:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(randf_range(200, 950), randf_range(240,440))
 			add_child(enemy)
@@ -53,6 +59,8 @@ func _process(delta: float) -> void:
 		$Floor.modulate = Color.WHITE
 		$DayLabel.text = "Day: " + str(day)
 		time_left = day_length
+		if day == 3:
+			time_left = day_length * 0.6
 		$Grill.burnt_count = 0
 		await get_tree().create_timer(0.5).timeout
 		$Oyasumi/ColorRect/DayText.show()
