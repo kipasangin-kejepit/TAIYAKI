@@ -23,7 +23,7 @@ size = Vector2(20, 648)
 size = Vector2(20, 648)
 
 [sub_resource type="RectangleShape2D" id="Counter"]
-size = Vector2(700, 60)
+size = Vector2(1104, 60)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
 radius = 70.0
@@ -57,6 +57,7 @@ color = Color(0.5, 0.3, 0.18, 1)
 shape = SubResource("WallTop")
 
 [node name="WallBottom" type="StaticBody2D" parent="." unique_id=1207375788]
+visible = false
 position = Vector2(576, 638)
 
 [node name="Placeholder" type="ColorRect" parent="WallBottom" unique_id=1797419714]
@@ -70,26 +71,28 @@ color = Color(0.5, 0.3, 0.18, 1)
 shape = SubResource("WallBottom")
 
 [node name="WallLeft" type="StaticBody2D" parent="." unique_id=1437150738]
+z_index = 1
 position = Vector2(10, 324)
 
 [node name="Placeholder" type="ColorRect" parent="WallLeft" unique_id=193942483]
 offset_left = -10.0
 offset_top = -324.0
 offset_right = 10.0
-offset_bottom = 324.0
+offset_bottom = 243.0
 color = Color(0.5, 0.3, 0.18, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=1751049420]
 shape = SubResource("WallLeft")
 
 [node name="WallRight" type="StaticBody2D" parent="." unique_id=1970034923]
+z_index = 1
 position = Vector2(1142, 324)
 
 [node name="Placeholder" type="ColorRect" parent="WallRight" unique_id=1755195548]
 offset_left = -10.0
 offset_top = -324.0
 offset_right = 10.0
-offset_bottom = 324.0
+offset_bottom = 243.0
 color = Color(0.5, 0.3, 0.18, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=8338614]
@@ -111,6 +114,17 @@ shape = SubResource("Counter")
 [node name="Look" type="Sprite2D" parent="Counter" unique_id=639274992]
 scale = Vector2(3, 3)
 texture = ExtResource("3_pbc3o")
+
+[node name="LookLeft" type="Sprite2D" parent="Counter" unique_id=2128657040]
+position = Vector2(-451.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_pbc3o")
+
+[node name="LookRight" type="Sprite2D" parent="Counter" unique_id=1088684889]
+position = Vector2(451.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_pbc3o")
+flip_h = true
 
 [node name="Grill" parent="." unique_id=1131383487 instance=ExtResource("2")]
 position = Vector2(576, 160)
