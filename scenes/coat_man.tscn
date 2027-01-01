@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d1ql56toc3ens"]
+
+[ext_resource type="Script" uid="uid://b6x6jfsjbv6f5" path="res://scripts/coat_man.gd" id="1_3twwt"]
+[ext_resource type="Texture2D" uid="uid://qkvlf0kno0bg" path="res://art/coat_man.png" id="1_u5wpo"]
+
+[node name="CoatMan" type="Node2D" unique_id=987079497]
+process_mode = 3
+script = ExtResource("1_3twwt")
+
+[node name="Look" type="Sprite2D" parent="." unique_id=193116726]
+scale = Vector2(4, 4)
+texture = ExtResource("1_u5wpo")
+
+[node name="Box" type="CanvasLayer" parent="." unique_id=1389978701]
+visible = false
+
+[node name="Paper" type="ColorRect" parent="Box" unique_id=1605974557]
+offset_left = 188.0
+offset_top = 340.0
+offset_right = 964.0
+offset_bottom = 490.0
+color = Color(0.9529412, 0.8901961, 0.7529412, 1)
+
+[node name="Talk" type="Label" parent="Box/Paper" unique_id=1619730758]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.0
+offset_right = 746.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0.22745098, 0.12941177, 0.09411765, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1

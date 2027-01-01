@@ -30,6 +30,7 @@ func _process(delta: float) -> void:
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
 		get_tree().paused = true
+		await $CoatMan.visit(day)
 		var dark = $Oyasumi.create_tween()
 		dark.tween_property($Floor, "modulate", Color(0.45, 0.45, 0.8), 2.0)
 		await dark.finished
