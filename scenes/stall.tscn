@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ba2d2b6bpnneo" path="res://art/bowl_redbean.png" id="5_5tq87"]
 [ext_resource type="Texture2D" uid="uid://u4ic0o4ldu1v" path="res://art/bowl_custard.png" id="6_pa1ge"]
 [ext_resource type="Texture2D" uid="uid://1ye0fhn6mvtr" path="res://art/bowl_chocolate.png" id="7_pbc3o"]
+[ext_resource type="Texture2D" uid="uid://cd1lvjlpyipa5" path="res://art/counter_side.png" id="10_v8io4"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -27,6 +28,9 @@ size = Vector2(1104, 60)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
 radius = 70.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8io4"]
+size = Vector2(50, 195)
 
 [node name="Stall" type="Node2D" unique_id=1751002367]
 y_sort_enabled = true
@@ -109,6 +113,7 @@ offset_bottom = 30.0
 color = Color(0.5, 0.3, 0.18, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Counter" unique_id=943090859]
+position = Vector2(0, 15)
 shape = SubResource("Counter")
 
 [node name="Look" type="Sprite2D" parent="Counter" unique_id=639274992]
@@ -121,6 +126,35 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_pbc3o")
 
 [node name="LookRight" type="Sprite2D" parent="Counter" unique_id=1088684889]
+position = Vector2(451.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_pbc3o")
+flip_h = true
+
+[node name="CounterBack" type="StaticBody2D" parent="." unique_id=905771014]
+z_index = -1
+position = Vector2(576, 168)
+
+[node name="Placeholder" type="ColorRect" parent="CounterBack" unique_id=454804779]
+offset_left = -350.0
+offset_top = -30.0
+offset_right = 350.0
+offset_bottom = 30.0
+color = Color(0.5, 0.3, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CounterBack" unique_id=1835216987]
+shape = SubResource("Counter")
+
+[node name="Look" type="Sprite2D" parent="CounterBack" unique_id=1839663372]
+scale = Vector2(3, 3)
+texture = ExtResource("3_pbc3o")
+
+[node name="LookLeft" type="Sprite2D" parent="CounterBack" unique_id=1870056897]
+position = Vector2(-451.5, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_pbc3o")
+
+[node name="LookRight" type="Sprite2D" parent="CounterBack" unique_id=1886325658]
 position = Vector2(451.5, 0)
 scale = Vector2(3, 3)
 texture = ExtResource("3_pbc3o")
@@ -199,3 +233,34 @@ y_sort_enabled = true
 position = Vector2(197, 146)
 filling_name = "chocolate"
 bowl_pic = ExtResource("7_pbc3o")
+
+[node name="CounterLeft" type="TextureRect" parent="." unique_id=412679323]
+z_index = 1
+offset_left = 20.0
+offset_top = 165.0
+offset_right = 52.0
+offset_bottom = 230.0
+scale = Vector2(3, 3)
+texture = ExtResource("10_v8io4")
+stretch_mode = 2
+
+[node name="CounterRight" type="TextureRect" parent="." unique_id=1367896360]
+z_index = 1
+offset_left = 1036.0
+offset_top = 165.0
+offset_right = 1068.0
+offset_bottom = 230.0
+scale = Vector2(3, 3)
+texture = ExtResource("10_v8io4")
+stretch_mode = 2
+flip_h = true
+
+[node name="Counters" type="StaticBody2D" parent="." unique_id=1765562691]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Counters" unique_id=1775400818]
+position = Vector2(45, 263)
+shape = SubResource("RectangleShape2D_v8io4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Counters" unique_id=1648522495]
+position = Vector2(1084, 263)
+shape = SubResource("RectangleShape2D_v8io4")
