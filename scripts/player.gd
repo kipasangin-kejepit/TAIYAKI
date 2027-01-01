@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		swing()
 		for body in $AttackArea.get_overlapping_bodies():
 			if body.is_in_group("enemies"):
-				body.die(global_position)
+				body.take_hit(global_position)
 	if direction.x != 0:
 		$Chef.play("side")
 		$Chef.flip_h = direction.x < 0
