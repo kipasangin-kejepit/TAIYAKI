@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b5fk8ni2lgplm" path="res://art/chef_back.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://c8djsdyxur6b4" path="res://art/chef_front.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dxooie6bogfkm" path="res://art/chef_side.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://lxe7lvbox7n1" path="res://art/spatula.png" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(40, 40)
@@ -55,3 +56,12 @@ shape = SubResource("body")
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_fjrip")
 animation = &"side"
+
+[node name="Swing" type="Node2D" parent="." unique_id=127161518]
+visible = false
+position = Vector2(15, 21)
+
+[node name="Spatula" type="Sprite2D" parent="Swing" unique_id=1419852011]
+position = Vector2(13, -13)
+scale = Vector2(2, 2)
+texture = ExtResource("5_qlg0r")

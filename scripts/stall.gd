@@ -8,7 +8,7 @@ var coins = 0
 var customer_scene = preload("res://scenes/customer.tscn")
 var customer_timer = 2.0
 var coins_today = 0
-
+var burnt_total = 0
 
 func _ready() -> void:
 	$News.show_news(day)
@@ -30,6 +30,7 @@ func _process(delta: float) -> void:
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
 		get_tree().paused = true
+		burnt_total += $Grill.burnt_count
 		await $CoatMan.visit(day)
 		var dark = $Oyasumi.create_tween()
 		dark.tween_property($Floor, "modulate", Color(0.45, 0.45, 0.8), 2.0)
@@ -63,6 +64,8 @@ func _process(delta: float) -> void:
 		if day == 3:
 			time_left = day_length * 0.6
 		$Grill.burnt_count = 0
+		$Player.health = 3
+		$HealthLabel.text = "HP: 3"
 		await get_tree().create_timer(0.5).timeout
 		$Oyasumi/ColorRect/DayText.show()
 		$Oyasumi/DaySfx.play()
