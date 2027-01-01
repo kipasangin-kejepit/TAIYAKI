@@ -7,6 +7,7 @@ var day = 1
 var coins = 0
 var customer_scene = preload("res://scenes/customer.tscn")
 var customer_timer = 2.0
+var coins_today = 0
 
 func _ready() -> void:
 	$News.show_news(day)
@@ -25,33 +26,49 @@ func _process(delta: float) -> void:
 		is_night = true
 		get_tree().call_group("customers", "queue_free")
 		print("night time!")
-		$Floor.modulate = Color(0.45, 0.45, 0.8)
-		$Oyasumi.offset.y = -648
-		$Oyasumi.visible = true
 		get_tree().paused = true
-		var drop = $Oyasumi.create_tween()
-		drop.tween_property($Oyasumi, "offset:y", 0.0, 0.8).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		await get_tree().create_timer(4.0).timeout
-		var lift = $Oyasumi.create_tween()
-		lift.tween_property($Oyasumi, "offset:y", -648, 0.3)
-		await lift.finished
+		var dark = $Oyasumi.create_tween()
+		dark.tween_property($Floor, "modulate", Color(0.45, 0.45, 0.8), 2.0)
+		await dark.finished
 		get_tree().paused = false
-		$Oyasumi.visible = false
 		for i in $Grill.burnt_count + day:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(randf_range(200, 950), randf_range(240,440))
 			add_child(enemy)
 	elif get_tree().get_nodes_in_group("enemies").is_empty():
+		get_tree().paused = true
 		day += 1
+		$Oyasumi/ColorRect/DayText.text = "DAY " + str(day)
+		$Oyasumi/ColorRect/DayText.hide()
+		$Oyasumi/ColorRect/CoinText.text = "+" + str(coins_today) + " coins"
+		$Oyasumi/ColorRect/CoinText.hide()
+		coins_today = 0
+		$Oyasumi/ColorRect.modulate.a = 0.0
+		$Oyasumi.show()
+		var fade = $Oyasumi.create_tween()
+		fade.tween_interval(0.6)
+		fade.tween_property($Oyasumi/ColorRect, "modulate:a", 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+		await fade.finished
 		is_night = false
 		$Floor.modulate = Color.WHITE
 		$DayLabel.text = "Day: " + str(day)
 		time_left = day_length
 		$Grill.burnt_count = 0
-		time_left = day_length
-		$Grill.burnt_count = 0
+		await get_tree().create_timer(0.5).timeout
+		$Oyasumi/ColorRect/DayText.show()
+		await get_tree().create_timer(0.8).timeout
+		$Oyasumi/ColorRect/CoinText.show()
+		await get_tree().create_timer(1.5).timeout
+		$Oyasumi/ColorRect/DayText.show()
+		$Oyasumi/ColorRect/CoinText.hide()
+		await get_tree().create_timer(0.3).timeout
+		var light = $Oyasumi.create_tween()
+		light.tween_property($Oyasumi/ColorRect, "modulate:a", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
+		await light.finished
+		$Oyasumi.hide()
 		$News.show_news(day)
 		
 func add_coins(amount: int) -> void:
 	coins += amount
+	coins_today += amount
 	$CoinLabel.text = "Coins: " + str(coins)
