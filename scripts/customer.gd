@@ -4,6 +4,9 @@ var patience = 20.0
 var fillings = ["red bean", "custard", "chocolate"]
 var want = ""
 var ordered = false
+var eating = false
+var max_patience = 20.0
+var money_scene = preload("res://scenes/money.tscn")
 @export var looks: Array[Texture2D]
 @export var bowl_pics: Array[Texture2D]
 
@@ -25,13 +28,16 @@ func _ready() -> void:
 	hop.tween_property($Look, "offset:y", 0.0, 0.1)
 	if $"..".day == 5:
 		patience = 12.0
+	max_patience = patience
 	
 func _process(delta: float) -> void:
+	if eating:
+		return
 	patience -= delta
 	if patience < 5:
-		$Look.modulate = Color(1, 0.5, 0.5)
+		$Look.modulate = Color(1, 0.5, 0.5) #man the color looks funny but eh well
 	if patience <= 0:
-		$"../Grill".burnt_count += 1
+		$"..".angry_count += 1
 		queue_free()
 	if player_near and Input.is_action_just_pressed("interact"):
 		if not ordered:
@@ -40,11 +46,23 @@ func _process(delta: float) -> void:
 			$Bubble/Bowl.show()
 		elif $"../Player".holding and $"../Player".held_filling == want:
 			$"../Player".holding = false
-			if $"..".day == 2 and want == "custard":
-				$"..".add_coins(20)
-			else:
-				$"..".add_coins(10)
-			queue_free()
+			eat_and_pay()
+
+func eat_and_pay():
+	eating = true
+	$Look.modulate = Color.WHITE
+	$Bubble.hide()
+	var amount = 5
+	if patience > max_patience * 0.3:
+		amount = 10
+	if patience > max_patience * 0.6:
+		amount = 15
+	await get_tree().create_timer(2.5, false).timeout
+	var money = money_scene.instantiate()
+	money.amount = amount
+	money.positin = Vector2(position.x, 510)
+	$"..".add_child(money)
+	queue_free()
 
 func _on_reach_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player":

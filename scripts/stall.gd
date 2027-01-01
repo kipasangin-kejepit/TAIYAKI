@@ -9,6 +9,7 @@ var customer_scene = preload("res://scenes/customer.tscn")
 var customer_timer = 2.0
 var coins_today = 0
 var burnt_total = 0
+var angry_count = 0
 
 func _ready() -> void:
 	$News.show_news(day)
@@ -28,6 +29,7 @@ func _process(delta: float) -> void:
 	elif not is_night:
 		is_night = true
 		get_tree().call_group("customers", "queue_free")
+		get_tree().call_group("money", "queue_free")
 		print("night time!")
 		get_tree().paused = true
 		burnt_total += $Grill.burnt_count
@@ -39,7 +41,7 @@ func _process(delta: float) -> void:
 		var extra = 0
 		if day == 4:
 			extra = 2
-		for i in $Grill.burnt_count + day + extra:
+		for i in $Grill.burnt_count + angry_count + day + extra:
 			var enemy = enemy_scene.instantiate()
 			enemy.position = Vector2(randf_range(200, 950), randf_range(240,440))
 			add_child(enemy)
@@ -64,6 +66,7 @@ func _process(delta: float) -> void:
 		if day == 3:
 			time_left = day_length * 0.6
 		$Grill.burnt_count = 0
+		angry_count = 0
 		$Player.health = 3
 		$HealthLabel.text = "HP: 3"
 		await get_tree().create_timer(0.5).timeout

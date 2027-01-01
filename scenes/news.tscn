@@ -1,23 +1,26 @@
 [gd_scene format=3 uid="uid://c0y5gojllevex"]
 
 [ext_resource type="Script" uid="uid://cmh6bvavllnbu" path="res://scripts/news.gd" id="1_5cywg"]
+[ext_resource type="Texture2D" uid="uid://n0fpyqqs46b1" path="res://art/newspaper.png" id="2_yfdcv"]
 
 [node name="News" type="CanvasLayer" unique_id=575970739]
 process_mode = 3
 script = ExtResource("1_5cywg")
 
-[node name="Paper" type="ColorRect" parent="." unique_id=1458689542]
+[node name="Paper" type="TextureRect" parent="." unique_id=1990621500]
 offset_left = 276.0
 offset_right = 876.0
 offset_bottom = 400.0
+texture = ExtResource("2_yfdcv")
+expand_mode = 1
 
 [node name="Headline" type="Label" parent="Paper" unique_id=610774117]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 60.0
+offset_top = 102.0
 offset_right = 560.0
-offset_bottom = 180.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_bottom = 222.0
+theme_override_colors/font_color = Color(0.50980395, 0.48235294, 0.42352942, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "New taiyaki stall opens!"
@@ -26,11 +29,11 @@ autowrap_mode = 2
 
 [node name="Rule" type="Label" parent="Paper" unique_id=975620526]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 220.0
-offset_right = 560.0
-offset_bottom = 300.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 36.0
+offset_top = 234.0
+offset_right = 556.0
+offset_bottom = 314.0
+theme_override_colors/font_color = Color(0.50980395, 0.48235294, 0.42352942, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Just a normal day."
@@ -39,11 +42,11 @@ autowrap_mode = 2
 
 [node name="Hint" type="Label" parent="Paper" unique_id=1254511199]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 340.0
-offset_right = 560.0
-offset_bottom = 370.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 30.0
+offset_top = 343.0
+offset_right = 550.0
+offset_bottom = 373.0
+theme_override_colors/font_color = Color(0.50980395, 0.48235294, 0.42352942, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "press E to continue"

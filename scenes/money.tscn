@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://hjfsrreip7qt"]
+
+[ext_resource type="Script" uid="uid://l2enw3vfoiab" path="res://scripts/money.gd" id="1_v42d4"]
+
+[node name="Money" type="Node2D" unique_id=504034887 groups=["money"]]
+z_index = 1
+script = ExtResource("1_v42d4")
+
+[node name="Placeholder" type="ColorRect" parent="." unique_id=90595308]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
