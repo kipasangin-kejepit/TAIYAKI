@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c8djsdyxur6b4" path="res://art/chef_front.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://dxooie6bogfkm" path="res://art/chef_side.png" id="4_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://lxe7lvbox7n1" path="res://art/spatula.png" id="5_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://dkn6xgfah6irg" path="res://art/bubble.png" id="6_tuyoq"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(40, 40)
@@ -65,3 +66,16 @@ position = Vector2(15, 21)
 position = Vector2(13, -13)
 scale = Vector2(2, 2)
 texture = ExtResource("5_qlg0r")
+
+[node name="Shock" type="Sprite2D" parent="." unique_id=671124745]
+position = Vector2(4, -96)
+scale = Vector2(2, 2)
+texture = ExtResource("6_tuyoq")
+
+[node name="Mark" type="Label" parent="Shock" unique_id=1443407961]
+offset_left = -6.0
+offset_top = -16.0
+offset_right = 34.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "!"

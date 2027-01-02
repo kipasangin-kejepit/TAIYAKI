@@ -9,6 +9,7 @@ var lines = [
 	"See you at the festival.",
 	"...",
 ]
+var poof_scene = preload("res://scenes/poof.tscn")
 
 func say(words, hint):
 	$Box/Paper/Talk.text = words
@@ -58,3 +59,35 @@ func visit(day):
 	leave.tween_property($Look, "position:y", 150.0, 1.5)
 	await leave.finished
 	hide()
+
+func walk_in():
+	if visible:
+		return
+	$Look.position.y = 150
+	show()
+	var walk = create_tween()
+	walk.tween_property($Look, "position: y", 0.0, 1.5)
+	await walk.finished
+
+func angry():
+	await walk_in()
+	await say("...You burned a lot of us.", "E: continue")
+	await wait_for_e()
+	$Box.hide()
+	
+func reveal():
+	await walk_in()
+	await say("So I'll show you.", "E: continue")
+	await wait_for_e()
+	$Box.hide()
+	await get_tree().create_timer(1.0).timeout
+	add_child(poof_scene.instantiate())
+	$Look.hide()
+	$Reveal.show()
+	$"../Player/Shock".show()
+	await get_tree().create_timer(1.5).timeout
+	$"../Player/Shock".hide()
+	for line in ["We were your first batch.", "You threw us away.", "Can we sit down now?"]:
+		await say(line, "E; continue")
+		await wait_for_e()
+	$Box.hide()

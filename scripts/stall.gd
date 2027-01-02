@@ -33,7 +33,13 @@ func _process(delta: float) -> void:
 		print("night time!")
 		get_tree().paused = true
 		burnt_total += $Grill.burnt_count
-		await $CoatMan.visit(day)
+		if day < 7:
+			await $CoatMan.visit(day)
+		elif burnt_total <= 5:
+			await $CoatMan.reveal()
+			return
+		else:
+			await $CoatMan.angry()
 		var dark = $Oyasumi.create_tween()
 		dark.tween_property($Floor, "modulate", Color(0.45, 0.45, 0.8), 2.0)
 		await dark.finished
@@ -47,6 +53,9 @@ func _process(delta: float) -> void:
 			add_child(enemy)
 	elif get_tree().get_nodes_in_group("enemies").is_empty():
 		get_tree().paused = true
+		if day == 7:
+			await $CoatMan.reveal()
+			return
 		day += 1
 		$Oyasumi/ColorRect/DayText.text = "DAY " + str(day)
 		$Oyasumi/ColorRect/DayText.hide()

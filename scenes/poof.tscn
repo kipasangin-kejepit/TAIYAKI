@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://3ghi66pr1tqf"]
+
+[ext_resource type="Script" uid="uid://bke0rldwtsb3m" path="res://scriptss/poof.gd" id="1_abiov"]
+
+[node name="Poof" type="CPUParticles2D" unique_id=1356171613]
+process_mode = 3
+z_index = 10
+emitting = false
+amount = 16
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 40.0
+initial_velocity_max = 120.0
+scale_amount_min = 10.0
+scale_amount_max = 24.0
+script = ExtResource("1_abiov")

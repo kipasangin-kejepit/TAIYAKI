@@ -49,9 +49,9 @@ visible = false
 scale = Vector2(0.75, 0.75)
 
 [node name="Mark" type="Label" parent="Bubble" unique_id=535688511]
-offset_left = -4.5
-offset_top = -14.5
-offset_right = 35.5
+offset_left = -6.0
+offset_top = -15.5
+offset_right = 34.0
 offset_bottom = 8.5
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "!"
