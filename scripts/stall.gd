@@ -122,6 +122,26 @@ func ending():
 	fade.tween_property($Oyasumi/ColorRect, "modulate:a", 1.0, 2.0)
 	await fade.finished
 	await $Festival.play(coins)
+	$Festival.hide()
+	$CoatMan.hide()
+	$Floor.modulate = Color.WHITE
+	$Shelf.show()
+	$Oyasumi/ColorRect/DayText.text = "DAY 8"
+	$Oyasumi/ColorRect/DayText.show()
+	$Oyasumi/DaySfx.play()
+	await get_tree().create_timer(2.0).timeout
+	$Oyasumi/ColorRect/DayText.hide()
+	var morning = $Oyasumi.create_tween()
+	morning.tween_property($Oyasumi/ColorRect, "modulate:a", 0.0, 2.0)
+	morning.tween_interval(3.0)
+	morning.tween_property($Shelf/Fish2, "rotation", 0.3, 0.1)
+	morning.tween_property($Shelf/Fish2, "rotation", 0.0, 0.1)
+	morning.tween_interval(1.5)
+	morning.tween_property($Oyasumi/ColorRect, "modulate:a", 1.0, 1.5)
+	await morning.finished
+	$Oyasumi/ColorRect/DayText.text = "THE END"
+	$Oyasumi/ColorRect/DayText.show()
+	await get_tree().create_timer(3.0).timeout
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	

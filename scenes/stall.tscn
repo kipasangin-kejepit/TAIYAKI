@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cd1lvjlpyipa5" path="res://art/counter_side.png" id="10_v8io4"]
 [ext_resource type="PackedScene" uid="uid://c0y5gojllevex" path="res://scenes/news.tscn" id="11_tghrx"]
 [ext_resource type="PackedScene" uid="uid://cnlwbjedve4tl" path="res://scenes/festival.tscn" id="13_0rkgj"]
+[ext_resource type="Texture2D" uid="uid://b8mv3vs6ll3ir" path="res://art/taiyaki_burnt.png" id="14_w410f"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -309,3 +310,29 @@ visible = false
 
 [node name="Festival" parent="." unique_id=329320328 instance=ExtResource("13_0rkgj")]
 visible = false
+
+[node name="Shelf" type="Node2D" parent="." unique_id=1293918311]
+visible = false
+z_index = 1
+position = Vector2(812, 60)
+
+[node name="Board" type="ColorRect" parent="Shelf" unique_id=635318827]
+offset_left = -109.0
+offset_top = 18.0
+offset_right = 111.0
+offset_bottom = 28.0
+color = Color(0.46875, 0.22911091, 0.033097483, 1)
+
+[node name="Fish2" type="Sprite2D" parent="Shelf" unique_id=53434548]
+scale = Vector2(2, 2)
+texture = ExtResource("14_w410f")
+
+[node name="Fish3" type="Sprite2D" parent="Shelf" unique_id=2098915979]
+position = Vector2(70, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("14_w410f")
+
+[node name="Fish1" type="Sprite2D" parent="Shelf" unique_id=1948420175]
+position = Vector2(-70, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("14_w410f")
