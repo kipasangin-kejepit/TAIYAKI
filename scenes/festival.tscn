@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cnlwbjedve4tl"]
+
+[ext_resource type="Script" uid="uid://ckjetdatgjbr3" path="res://scripts/festival.gd" id="1_tosl7"]
+
+[node name="Festival" type="CanvasLayer" unique_id=329320328]
+process_mode = 3
+layer = 20
+script = ExtResource("1_tosl7")
+
+[node name="World" type="Node2D" parent="." unique_id=1140579565]
+
+[node name="Sky" type="ColorRect" parent="World" unique_id=1039181397]
+offset_top = -648.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.107745886, 0.28125843, 0.5390625, 1)
+
+[node name="Ground" type="ColorRect" parent="World" unique_id=861068590]
+offset_top = 448.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.484375, 0.26012674, 0.064552695, 1)
+
+[node name="TheEnd" type="Label" parent="World" unique_id=204654049]
+visible = false
+offset_top = -420.0
+offset_right = 1152.0
+offset_bottom = -320.0
+theme_override_font_sizes/font_size = 64
+text = "THE END"
+horizontal_alignment = 1
+
+[node name="CoinText" type="Label" parent="World" unique_id=1357093782]
+visible = false
+offset_top = -310.0
+offset_right = 1152.0
+offset_bottom = 338.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Black" type="ColorRect" parent="." unique_id=2113912361]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)

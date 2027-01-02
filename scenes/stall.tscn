@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://1ye0fhn6mvtr" path="res://art/bowl_chocolate.png" id="7_pbc3o"]
 [ext_resource type="Texture2D" uid="uid://cd1lvjlpyipa5" path="res://art/counter_side.png" id="10_v8io4"]
 [ext_resource type="PackedScene" uid="uid://c0y5gojllevex" path="res://scenes/news.tscn" id="11_tghrx"]
+[ext_resource type="PackedScene" uid="uid://cnlwbjedve4tl" path="res://scenes/festival.tscn" id="13_0rkgj"]
 
 [sub_resource type="RectangleShape2D" id="WallTop"]
 size = Vector2(1152, 20)
@@ -304,4 +305,7 @@ position = Vector2(1084, 263)
 shape = SubResource("RectangleShape2D_v8io4")
 
 [node name="News" parent="." unique_id=575970739 instance=ExtResource("11_tghrx")]
+visible = false
+
+[node name="Festival" parent="." unique_id=329320328 instance=ExtResource("13_0rkgj")]
 visible = false

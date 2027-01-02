@@ -114,14 +114,14 @@ func ending():
 	await $CoatMan.goodbye()
 	$Oyasumi/ColorRect/DayText.text = "THE END"
 	$Oyasumi/ColorRect/CoinText.text = "You earned " + str(coins) + " coins"
-	$Oyasumi/ColorRect/DayText.show()
-	$Oyasumi/ColorRect/CoinText.show()
+	$Oyasumi/ColorRect/DayText.hide()
+	$Oyasumi/ColorRect/CoinText.hide()
 	$Oyasumi/ColorRect.modulate.a = 0.0
 	$Oyasumi.show()
 	var fade = $Oyasumi.create_tween()
 	fade.tween_property($Oyasumi/ColorRect, "modulate:a", 1.0, 2.0)
 	await fade.finished
-	await get_tree().create_timer(5.0).timeout
+	await $Festival.play(coins)
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	

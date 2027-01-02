@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3ghi66pr1tqf"]
 
-[ext_resource type="Script" uid="uid://bke0rldwtsb3m" path="res://scriptss/poof.gd" id="1_abiov"]
+[ext_resource type="Script" uid="uid://g4uwcsxr7kv7" path="res://scripts/poof.gd" id="1_abiov"]
 
 [node name="Poof" type="CPUParticles2D" unique_id=1356171613]
 process_mode = 3

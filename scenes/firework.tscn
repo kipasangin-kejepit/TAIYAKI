@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dsv4fvn77utd1"]
+
+[ext_resource type="Script" uid="uid://bw4elqni000ym" path="res://scripts/firework.gd" id="1_rhpnd"]
+
+[node name="firework" type="CPUParticles2D" unique_id=1356171613]
+process_mode = 3
+z_index = 10
+emitting = false
+amount = 40
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+scale_amount_min = 6.0
+scale_amount_max = 10.0
+script = ExtResource("1_rhpnd")
