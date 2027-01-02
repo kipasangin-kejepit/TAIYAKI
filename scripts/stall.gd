@@ -15,6 +15,15 @@ func _ready() -> void:
 	$News.show_news(day)
 	
 func _process(delta: float) -> void:
+	if OS.is_debug_build() and not is_night:
+		if Input.is_key_pressed(KEY_7):
+			day = 7
+			burnt_total = 0
+			time_left = 0
+		if Input.is_key_pressed(KEY_8):
+			day = 7
+			burnt_total = 10
+			time_left = 0
 	if time_left > 0:
 		time_left -= delta
 		$TimeLabel.text = "%d:%02d" % [int(time_left) / 60, int(time_left) % 60]
@@ -56,6 +65,7 @@ func _process(delta: float) -> void:
 		get_tree().paused = true
 		if day == 7:
 			await $CoatMan.reveal()
+			await ending()
 			return
 		day += 1
 		$Oyasumi/ColorRect/DayText.text = "DAY " + str(day)
@@ -103,9 +113,15 @@ func add_coins(amount: int) -> void:
 func ending():
 	await $CoatMan.goodbye()
 	$Oyasumi/ColorRect/DayText.text = "THE END"
-	$Oyasumi/ColorRect/CoinText.text = "You earned" + str(coins) + " coins"
+	$Oyasumi/ColorRect/CoinText.text = "You earned " + str(coins) + " coins"
 	$Oyasumi/ColorRect/DayText.show()
 	$Oyasumi/ColorRect/CoinText.show()
 	$Oyasumi/ColorRect.modulate.a = 0.0
 	$Oyasumi.show()
+	var fade = $Oyasumi.create_tween()
+	fade.tween_property($Oyasumi/ColorRect, "modulate:a", 1.0, 2.0)
+	await fade.finished
+	await get_tree().create_timer(5.0).timeout
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 	

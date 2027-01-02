@@ -14,6 +14,7 @@ var poof_scene = preload("res://scenes/poof.tscn")
 func say(words, hint):
 	$Box/Paper/Talk.text = words
 	$Box/Paper/Talk.visible_ratio = 0.0
+	$Box/Paper/Hint.text = ""
 	$Box.show()
 	var typing = create_tween()
 	typing.tween_property($Box/Paper/Talk, "visible_ratio", 1.0, 1.5)
@@ -66,7 +67,7 @@ func walk_in():
 	$Look.position.y = 150
 	show()
 	var walk = create_tween()
-	walk.tween_property($Look, "position: y", 0.0, 1.5)
+	walk.tween_property($Look, "position:y", 0.0, 1.5)
 	await walk.finished
 
 func angry():
