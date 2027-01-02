@@ -68,6 +68,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("5_qlg0r")
 
 [node name="Shock" type="Sprite2D" parent="." unique_id=671124745]
+visible = false
 position = Vector2(4, -96)
 scale = Vector2(2, 2)
 texture = ExtResource("6_tuyoq")

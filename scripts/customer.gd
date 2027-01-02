@@ -60,7 +60,7 @@ func eat_and_pay():
 	await get_tree().create_timer(2.5, false).timeout
 	var money = money_scene.instantiate()
 	money.amount = amount
-	money.positin = Vector2(position.x, 510)
+	money.position = Vector2(position.x, 510)
 	$"..".add_child(money)
 	queue_free()
 

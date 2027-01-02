@@ -91,3 +91,19 @@ func reveal():
 		await say(line, "E; continue")
 		await wait_for_e()
 	$Box.hide()
+	
+func goodbye():
+	await say("Thanks for not throwing us away this time.", "E: continue")
+	await wait_for_e()
+	$Box.hide()
+	add_child(poof_scene.instantiate())
+	$Reveal.z_index = 1
+	var x = -100
+	for fish in $Reveal.get_children():
+		fish.position = Vector2(x, -80)
+		fish.rotation = 0
+		x += 100
+	await get_tree().create_timer(2.0).timeout
+	await say("You are unsure what to do with them, so you left them out there.", "E: continue")
+	await wait_for_e()
+	$Box.hide()

@@ -37,6 +37,7 @@ func _process(delta: float) -> void:
 			await $CoatMan.visit(day)
 		elif burnt_total <= 5:
 			await $CoatMan.reveal()
+			await ending()
 			return
 		else:
 			await $CoatMan.angry()
@@ -98,3 +99,13 @@ func add_coins(amount: int) -> void:
 	coins += amount
 	coins_today += amount
 	$CoinLabel.text = "Coins: " + str(coins)
+	
+func ending():
+	await $CoatMan.goodbye()
+	$Oyasumi/ColorRect/DayText.text = "THE END"
+	$Oyasumi/ColorRect/CoinText.text = "You earned" + str(coins) + " coins"
+	$Oyasumi/ColorRect/DayText.show()
+	$Oyasumi/ColorRect/CoinText.show()
+	$Oyasumi/ColorRect.modulate.a = 0.0
+	$Oyasumi.show()
+	

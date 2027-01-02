@@ -1,5 +1,5 @@
 extends CharacterBody2D
-var health = 3
+var health = 10
 var holding = false
 var filling = "red bean"
 @export var speed := 260.0
